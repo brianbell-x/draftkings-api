@@ -1,0 +1,11 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.har
+.codex-notes/
+evidence/
+reports/
+*.csv

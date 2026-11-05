@@ -1,0 +1,2691 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Unofficial DraftKings Sportsbook read API",
+    "version": "2026-10-10",
+    "description": "An unofficial public-read consumer contract is described. Browser reads were observed with cookies omitted and four environment-specific routing headers. Standalone Python requests were denied; general server-side access is not established. Required response fields are retained as consumer expectations, not provider guarantees. Additional response fields are allowed. Account and transaction operations are excluded."
+  },
+  "servers": [
+    {
+      "url": "https://sportsbook-nash.draftkings.com"
+    }
+  ],
+  "paths": {
+    "/sites/US-SB/api/sportslayout/v1/manifest": {
+      "get": {
+        "operationId": "getManifest",
+        "summary": "Discover page templates",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "description": "The literal json was observed.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Manifest"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/sites/US-SB/api/sportsstructure/v2/templates/{templateId}": {
+      "get": {
+        "operationId": "getTemplate",
+        "summary": "Inspect template data sources and control configuration",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "description": "The literal json was observed.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Template"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/sites/US-SB/api/sportslayout/v1/templates/{templateId}/navigation": {
+      "get": {
+        "operationId": "getNavigation",
+        "summary": "Discover categories and their parameter IDs",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          },
+          {
+            "name": "entityId",
+            "in": "query",
+            "required": false,
+            "description": "The current league or event ID is supplied with entityType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entityType",
+            "in": "query",
+            "required": false,
+            "description": "league or event was observed. Support for other values is unverified.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "description": "The literal json was observed.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageId",
+            "in": "query",
+            "required": false,
+            "description": "Home navigation was requested with home. Other values require discovery.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Navigation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/sites/US-SB/api/sportscontent/pagedata/v1/sports/{sportId}/leagues/{leagueId}/seoids": {
+      "get": {
+        "operationId": "getLeagueSeo",
+        "summary": "Resolve league display routes",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "name": "sportId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "description": "The literal json was observed.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Seo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/sites/US-SB/api/sportscontent/pagedata/v1/events/{eventId}/parentIds": {
+      "get": {
+        "operationId": "getEventParents",
+        "summary": "Resolve event parent IDs and slugs",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Parents"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/sites/US-SB/api/sportscontent/pagedata/event/v1/events": {
+      "get": {
+        "operationId": "getEvent",
+        "summary": "Read event metadata and scores",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          },
+          {
+            "name": "eventIds",
+            "in": "query",
+            "required": false,
+            "description": "An event ID was observed. Multiple-ID delimiter behavior is unverified.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSnapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/sites/US-SB/api/sportscontent/navigation/{siteName}/v2/nav/leagues/{leagueId}": {
+      "get": {
+        "operationId": "getLeagueEvents",
+        "summary": "Read the league event carousel",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "name": "siteName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "leagueId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSnapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/sites/US-SB/api/sportscontent/controldata/home/leagueSubcategory/v1/markets": {
+      "get": {
+        "operationId": "getHomeMarkets",
+        "summary": "Read a home league category snapshot",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          },
+          {
+            "name": "entity",
+            "in": "query",
+            "required": false,
+            "description": "events or markets was observed; this differs from entityType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "eventsQuery",
+            "in": "query",
+            "required": false,
+            "description": "A nested OData-like query string is supplied, including the literal $filter=. The complete value is encoded once.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "description": "Events was observed for league snapshots; MarketSplits was observed on event game lines.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isBatchable",
+            "in": "query",
+            "required": false,
+            "description": "Only false was observed; true has not been tested.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "marketsQuery",
+            "in": "query",
+            "required": false,
+            "description": "A nested OData-like query string is supplied, including the literal $filter=. Case and spelling are preserved.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "top",
+            "in": "query",
+            "required": false,
+            "description": "20 was observed on the home request only. Pagination and maximum size are unverified.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueSnapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/sites/US-SB/api/sportscontent/controldata/league/leagueSubcategory/v1/markets": {
+      "get": {
+        "operationId": "getLeagueMarkets",
+        "summary": "Read a league category snapshot",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          },
+          {
+            "name": "entity",
+            "in": "query",
+            "required": false,
+            "description": "events or markets was observed; this differs from entityType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "eventsQuery",
+            "in": "query",
+            "required": false,
+            "description": "A nested OData-like query string is supplied, including the literal $filter=. The complete value is encoded once.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "description": "Events was observed for league snapshots; MarketSplits was observed on event game lines.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isBatchable",
+            "in": "query",
+            "required": false,
+            "description": "Only false was observed; true has not been tested.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "marketsQuery",
+            "in": "query",
+            "required": false,
+            "description": "A nested OData-like query string is supplied, including the literal $filter=. Case and spelling are preserved.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "templateVars",
+            "in": "query",
+            "required": false,
+            "description": "League ID, event ID, or event ID followed by a comma and subcategory ID was observed.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueSnapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/sites/US-SB/api/sportscontent/controldata/event/eventSubcategory/v1/markets": {
+      "get": {
+        "operationId": "getEventMarkets",
+        "summary": "Read one event category snapshot",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          },
+          {
+            "name": "entity",
+            "in": "query",
+            "required": false,
+            "description": "events or markets was observed; this differs from entityType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "description": "Events was observed for league snapshots; MarketSplits was observed on event game lines.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isBatchable",
+            "in": "query",
+            "required": false,
+            "description": "Only false was observed; true has not been tested.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "marketsQuery",
+            "in": "query",
+            "required": false,
+            "description": "A nested OData-like query string is supplied, including the literal $filter=. Case and spelling are preserved.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "templateVars",
+            "in": "query",
+            "required": false,
+            "description": "League ID, event ID, or event ID followed by a comma and subcategory ID was observed.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketSnapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/sites/US-SB/api/sportscontent/prepacks/event/v2/events/contentcards/all": {
+      "get": {
+        "operationId": "getContentCards",
+        "summary": "Inspect public editorial content cards",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          },
+          {
+            "name": "entityIds",
+            "in": "query",
+            "required": false,
+            "description": "An event ID was observed. Cards may reference other events.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentCards"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/api/search/v5/search/recommendations": {
+      "get": {
+        "operationId": "getSearchRecommendations",
+        "summary": "Read search suggestions before typing",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          },
+          {
+            "name": "resultType",
+            "in": "query",
+            "required": false,
+            "description": "Only Sportsbook was observed.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recommendations"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/api/search/v5/search/autocomplete": {
+      "get": {
+        "operationId": "autocompleteSearch",
+        "summary": "Complete a player, team, or league search",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          },
+          {
+            "name": "resultType",
+            "in": "query",
+            "required": false,
+            "description": "Only Sportsbook was observed.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "searchText",
+            "in": "query",
+            "required": false,
+            "description": "Search text is supplied as a separate query value, not inserted into filters.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Autocomplete"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/api/search/v5/search/": {
+      "get": {
+        "operationId": "searchSportsbook",
+        "summary": "Read full search results",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          },
+          {
+            "name": "resultType",
+            "in": "query",
+            "required": false,
+            "description": "Only Sportsbook was observed.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "searchText",
+            "in": "query",
+            "required": false,
+            "description": "Search text is supplied as a separate query value, not inserted into filters.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Search"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/api/sportscontent/views/{siteName}/v1/live": {
+      "get": {
+        "operationId": "getLive",
+        "summary": "Read live events by sport and market tab",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "name": "siteName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          },
+          {
+            "name": "subTabId",
+            "in": "query",
+            "required": false,
+            "description": "A market group ID from subtabs[].id. The capital T is required in the observed spelling; the value is scoped to the selected tab.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tabId",
+            "in": "query",
+            "required": false,
+            "description": "The sport ID is obtained from tabs[].id.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Live"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/sites/US-SB/api/sportscontent/selectiontimeline/v1/metadata": {
+      "get": {
+        "operationId": "getSelectionTimelineMetadata",
+        "summary": "Discover price-history selections and available windows",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          },
+          {
+            "name": "eventId",
+            "in": "query",
+            "required": false,
+            "description": "An opaque event ID, obtained from a current response or an official archived event link.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subcategoryId",
+            "in": "query",
+            "required": false,
+            "description": "The category ID is obtained from current navigation and supplied to timeline metadata.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineMetadata"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/sites/US-SB/api/sportscontent/selectiontimeline/v1/prices": {
+      "get": {
+        "operationId": "getSelectionTimelinePrices",
+        "summary": "Read timestamped selection prices",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          },
+          {
+            "name": "projection",
+            "in": "query",
+            "required": false,
+            "description": "The literal slim was supplied by the public client and verified by replay.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "selectionIds",
+            "in": "query",
+            "required": false,
+            "description": "An opaque selection ID is obtained from timeline metadata. Only single-ID requests were verified.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "window",
+            "in": "query",
+            "required": false,
+            "description": "The window is obtained from availableWindows[].type or defaultWindow. Availability is scoped to the event.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelinePrices"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    },
+    "/api/sportscontent/{siteName}/v1/events/{eventId}/categories/": {
+      "get": {
+        "operationId": "getLegacyEventMarkets",
+        "summary": "Read the source-observed legacy event market collection",
+        "description": "A descriptive subset was inferred from browser observations. Query requirement flags were not established by omission testing. Additional response fields are allowed.",
+        "parameters": [
+          {
+            "name": "siteName",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-loc"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-ep"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cn"
+          },
+          {
+            "$ref": "#/components/parameters/x-pe-cv"
+          }
+        ],
+        "security": [],
+        "x-evidence-status": "browser-observed",
+        "x-agent-read-only": true,
+        "responses": {
+          "200": {
+            "description": "Observed JSON response. Arrays may be partial and time-sensitive.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueSnapshot"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GMPLN-400 was observed on the manifest when routing headers were incomplete. Other operations remain unverified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "HTML access denial was observed on standalone Python manifest requests. Browser success does not imply standalone access.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Uncharacterized upstream response. Do not assume JSON or a stable error envelope."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "x-pe-loc": {
+        "name": "x-pe-loc",
+        "in": "header",
+        "required": false,
+        "description": "A value from the current successful browser request is supplied. This header was included in the observed four-header set; individual necessity was not isolated. No jurisdiction or client-version default is provided.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "x-pe-ep": {
+        "name": "x-pe-ep",
+        "in": "header",
+        "required": false,
+        "description": "A value from the current successful browser request is supplied. This header was included in the observed four-header set; individual necessity was not isolated. No jurisdiction or client-version default is provided.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "x-pe-cn": {
+        "name": "x-pe-cn",
+        "in": "header",
+        "required": false,
+        "description": "A value from the current successful browser request is supplied. This header was included in the observed four-header set; individual necessity was not isolated. No jurisdiction or client-version default is provided.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "x-pe-cv": {
+        "name": "x-pe-cv",
+        "in": "header",
+        "required": false,
+        "description": "A value from the current successful browser request is supplied. This header was included in the observed four-header set; individual necessity was not isolated. No jurisdiction or client-version default is provided.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "schemas": {
+      "Sport": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "name": {
+            "type": "string"
+          },
+          "seoIdentifier": {
+            "type": "string"
+          },
+          "sortOrder": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id"
+        ]
+      },
+      "League": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "sportId": {
+            "type": "string",
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "name": {
+            "type": "string"
+          },
+          "seoIdentifier": {
+            "type": "string"
+          },
+          "sortOrder": {
+            "type": "number"
+          },
+          "tags": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "isTeamSwap": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "sportId"
+        ]
+      },
+      "Participant": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "venueRole": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "seoIdentifier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id"
+        ]
+      },
+      "Event": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "sportId": {
+            "type": "string",
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "leagueId": {
+            "type": "string",
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "name": {
+            "type": "string"
+          },
+          "seoIdentifier": {
+            "type": "string"
+          },
+          "startEventDate": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Participant"
+            }
+          },
+          "eventParticipantType": {
+            "type": "string"
+          },
+          "eventScore": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "liveGameState": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "media": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "sortOrder": {
+            "type": "number"
+          },
+          "subscriptionKey": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id"
+        ]
+      },
+      "Market": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "eventId": {
+            "type": "string",
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "sportId": {
+            "type": "string",
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "leagueId": {
+            "type": "string",
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "name": {
+            "type": "string"
+          },
+          "subcategoryId": {
+            "type": "string",
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "componentMapping": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "marketType": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "subscriptionKey": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sortOrder": {
+            "type": "number"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "isSuspended": {
+            "type": "boolean"
+          },
+          "dynamicMetadata": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "eventId"
+        ]
+      },
+      "DisplayOdds": {
+        "type": "object",
+        "properties": {
+          "american": {
+            "type": "string"
+          },
+          "decimal": {
+            "type": "string"
+          },
+          "fractional": {
+            "type": "string"
+          },
+          "percentage": {
+            "type": "string"
+          },
+          "multiplier": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "Selection": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "marketId": {
+            "type": "string",
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "label": {
+            "type": "string"
+          },
+          "displayOdds": {
+            "$ref": "#/components/schemas/DisplayOdds"
+          },
+          "trueOdds": {
+            "type": "number"
+          },
+          "points": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "outcomeType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Participant"
+            }
+          },
+          "sortOrder": {
+            "type": "number"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "marketId"
+        ]
+      },
+      "SubscriptionPartial": {
+        "type": "object",
+        "properties": {
+          "entity": {
+            "type": "string"
+          },
+          "query": {
+            "type": "string"
+          },
+          "includeMarkets": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "locale": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "EventSnapshot": {
+        "type": "object",
+        "properties": {
+          "sports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sport"
+            }
+          },
+          "leagues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/League"
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          },
+          "markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Market"
+            }
+          },
+          "selections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            }
+          },
+          "subscriptionPartials": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SubscriptionPartial"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "events"
+        ]
+      },
+      "LeagueSnapshot": {
+        "type": "object",
+        "properties": {
+          "sports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sport"
+            }
+          },
+          "leagues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/League"
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          },
+          "markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Market"
+            }
+          },
+          "selections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            }
+          },
+          "subscriptionPartials": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SubscriptionPartial"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "events",
+          "markets",
+          "selections"
+        ]
+      },
+      "MarketSnapshot": {
+        "type": "object",
+        "properties": {
+          "sports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sport"
+            }
+          },
+          "leagues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/League"
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          },
+          "markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Market"
+            }
+          },
+          "selections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            }
+          },
+          "subscriptionPartials": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SubscriptionPartial"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "markets",
+          "selections"
+        ]
+      },
+      "RouteOverride": {
+        "type": "object",
+        "properties": {
+          "route": {
+            "type": "string"
+          },
+          "seoRoute": {
+            "type": "string"
+          },
+          "templateId": {
+            "type": "string"
+          },
+          "versionHash": {
+            "type": "string"
+          },
+          "batchId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "templateId"
+        ]
+      },
+      "Route": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "entityType": {
+            "type": "string"
+          },
+          "route": {
+            "type": "string"
+          },
+          "seoRoute": {
+            "type": "string"
+          },
+          "overrides": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteOverride"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "key"
+        ]
+      },
+      "Manifest": {
+        "type": "object",
+        "properties": {
+          "routes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Route"
+            }
+          },
+          "batches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "routes",
+          "batches"
+        ]
+      },
+      "Template": {
+        "type": "object",
+        "properties": {
+          "properties": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "parameters": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "structure": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "layout": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "triggers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "versionHash": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "properties",
+          "structure"
+        ]
+      },
+      "NavigationNode": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": "string"
+          },
+          "generatorId": {
+            "type": "string"
+          },
+          "seoId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "sortOrder": {
+            "type": "number"
+          },
+          "parameters": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NavigationNode"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "unavailableControls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id"
+        ]
+      },
+      "Navigation": {
+        "type": "object",
+        "properties": {
+          "navigation": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NavigationNode"
+            }
+          },
+          "pageLoadId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "navigation"
+        ]
+      },
+      "Seo": {
+        "type": "object",
+        "properties": {
+          "sportSeoId": {
+            "type": "string"
+          },
+          "leagueSeoId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "sportSeoId",
+          "leagueSeoId"
+        ]
+      },
+      "Parents": {
+        "type": "object",
+        "properties": {
+          "sportId": {
+            "type": "string"
+          },
+          "leagueId": {
+            "type": "string"
+          },
+          "sportSeoId": {
+            "type": "string"
+          },
+          "leagueSeoId": {
+            "type": "string"
+          },
+          "eventSeoId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "sportId",
+          "leagueId"
+        ]
+      },
+      "ContentCards": {
+        "type": "object",
+        "properties": {
+          "contentCards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "subscriptionPartial": {
+            "$ref": "#/components/schemas/SubscriptionPartial"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "contentCards"
+        ]
+      },
+      "Recommendations": {
+        "type": "object",
+        "properties": {
+          "recommendations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "recommendations"
+        ]
+      },
+      "Autocomplete": {
+        "type": "object",
+        "properties": {
+          "searchText": {
+            "type": "string"
+          },
+          "suggestions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "searchText",
+          "suggestions"
+        ]
+      },
+      "Search": {
+        "type": "object",
+        "properties": {
+          "sports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sport"
+            }
+          },
+          "leagues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/League"
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          },
+          "markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Market"
+            }
+          },
+          "selections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            }
+          },
+          "subscriptionPartials": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/SubscriptionPartial"
+              }
+            }
+          },
+          "tabs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "subtabs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "searchId": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "contentCards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "searchNavigationMetadata": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "tabs",
+          "sections"
+        ]
+      },
+      "Live": {
+        "type": "object",
+        "properties": {
+          "sports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sport"
+            }
+          },
+          "leagues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/League"
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          },
+          "markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Market"
+            }
+          },
+          "selections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            }
+          },
+          "subscriptionPartials": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SubscriptionPartial"
+            }
+          },
+          "tabs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "subtabs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "tabs",
+          "subtabs",
+          "sections",
+          "events",
+          "markets",
+          "selections"
+        ]
+      },
+      "TimelineSelection": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "marketId": {
+            "type": "string",
+            "description": "Opaque identifier. Numeric coercion is unsupported."
+          },
+          "name": {
+            "type": "string"
+          },
+          "displayOdds": {
+            "$ref": "#/components/schemas/DisplayOdds"
+          },
+          "participant": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "marketId"
+        ]
+      },
+      "TimelineMetadata": {
+        "type": "object",
+        "properties": {
+          "sports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sport"
+            }
+          },
+          "leagues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Opaque identifier. Numeric coercion is unsupported."
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "id"
+              ]
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          },
+          "markets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Market"
+            }
+          },
+          "selections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineSelection"
+            }
+          },
+          "availableWindows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "defaultWindow": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "events",
+          "markets",
+          "selections",
+          "availableWindows",
+          "defaultWindow"
+        ]
+      },
+      "TimelinePoint": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string"
+          },
+          "close": {
+            "type": "object",
+            "properties": {
+              "displayOdds": {
+                "$ref": "#/components/schemas/DisplayOdds"
+              },
+              "probability": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "displayOdds"
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "timestamp",
+          "close"
+        ]
+      },
+      "TimelinePrices": {
+        "type": "object",
+        "properties": {
+          "granularity": {
+            "type": "string"
+          },
+          "windowStart": {
+            "type": "string"
+          },
+          "windowEnd": {
+            "type": "string"
+          },
+          "selections": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "points": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TimelinePoint"
+                  }
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "points"
+              ]
+            }
+          },
+          "subscriptionPartials": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubscriptionPartial"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "granularity",
+          "windowStart",
+          "windowEnd",
+          "selections"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "errorStatus": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true,
+            "required": [
+              "code"
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "errorStatus"
+        ]
+      }
+    }
+  }
+}
